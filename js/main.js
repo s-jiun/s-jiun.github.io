@@ -310,6 +310,62 @@
 
 
 
+   /* Portfolio entrances */
+    const ssPortfolioMotion = function () {
+        const page = document.querySelector('.portfolio-page');
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!page || !window.IntersectionObserver || !Element.prototype.animate) return;
+
+        const groups = [
+            ['.s-hero--portfolio', '.portfolio-portrait img, h1, .portfolio-role, .portfolio-intro, .portfolio-actions'],
+            ['.portfolio-section-heading', 'h2, .portfolio-project-links'],
+            ['.ai-project', 'h3, .ai-project__panel, .ai-project__screenshot, .ai-project__details, .ai-project__stack'],
+            ['.s-about--portfolio', 'h2, .s-about__content > p, .s-about__content-bottom'],
+            ['.resume-overview', 'h2, .resume-overview__entries > article'],
+            ['.resume-details .resume-block', '.resume-block__header'],
+            ['.s-resume__section', 'h3'],
+            ['.portfolio-skills', 'h2, .portfolio-skills__list > div'],
+            ['.s-portfolio__header, .archive-project', 'h2, .archive-project__content > div, .archive-project__content a'],
+        ];
+        const animations = new Set();
+        const delays = new Map();
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                observer.unobserve(entry.target);
+                if (motion.matches) return;
+
+                const animation = entry.target.animate([
+                    { opacity: .12, transform: 'translateY(12px)' },
+                    { opacity: 1, transform: 'translateY(0)' },
+                ], {
+                    duration: 580,
+                    delay: delays.get(entry.target),
+                    easing: 'ease-out',
+                    fill: 'backwards',
+                });
+                animations.add(animation);
+                const remove = function () { animations.delete(animation); };
+                animation.onfinish = remove;
+                animation.oncancel = remove;
+            });
+        }, { rootMargin: '0px 0px -10% 0px' });
+
+        groups.forEach(function ([group, items]) {
+            page.querySelectorAll(group).forEach(function (element) {
+                element.querySelectorAll(items).forEach(function (item, index) {
+                    delays.set(item, Math.min(index * 95, 380));
+                    observer.observe(item);
+                });
+            });
+        });
+
+        motion.addEventListener('change', function (event) {
+            if (event.matches) animations.forEach(function (animation) { animation.cancel(); });
+        });
+    };
+
+
    /* initialize
     * ------------------------------------------------------ */
     (function ssInit() {
@@ -324,6 +380,7 @@
         ssAlertBoxes();
         ssSmoothScroll();
         ssBackToTop();
+        ssPortfolioMotion();
 
     })();
 

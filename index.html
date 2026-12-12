@@ -15,7 +15,7 @@
 
     <!-- CSS
     ================================================== -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=intro">
     <link rel="stylesheet" href="css/vendor.css">
 
     <!-- favicons
@@ -27,19 +27,13 @@
 
 </head>
 
-<body id="top" class="ss-preload portfolio-page">
-
-
-    <!-- preloader
-    ================================================== -->
-    <div id="preloader">
-        <div id="loader"></div>
-    </div>
+<body id="top" class="portfolio-page">
 
 
     <!-- header
     ================================================== -->
     <header class="s-header s-header--portfolio">
+        <a class="portfolio-brand" href="#hero">Jiun Seo</a>
         <button class="s-header__menu-toggle" type="button" aria-label="Menu"
                 aria-expanded="false" aria-controls="portfolio-navigation">
             <span class="s-header__menu-icon" aria-hidden="true"></span>
@@ -48,10 +42,11 @@
             <nav id="portfolio-navigation" class="s-header__nav" aria-label="Main navigation">
                 <ul>
                     <li class="current"><a class="smoothscroll" href="#hero">Home</a></li>
+                    <li><a class="smoothscroll" href="#skills">Skills</a></li>
                     <li><a class="smoothscroll" href="#ai-projects">AI Projects</a></li>
+                    <li><a class="smoothscroll" href="#portfolio">Other Projects</a></li>
                     <li><a class="smoothscroll" href="#about">About</a></li>
                     <li><a class="smoothscroll" href="#resume">Resume</a></li>
-                    <li><a class="smoothscroll" href="#portfolio">Other Projects</a></li>
                 </ul>
             </nav>
         </div> <!-- end row -->
@@ -60,75 +55,90 @@
 
 
     <main>
-    <!-- hero
-    ================================================== -->
-    <section id="hero" class="s-hero s-hero--portfolio target-section">
+    <div class="portfolio-intro-sections">
+        <!-- hero
+        ================================================== -->
+        <section id="hero" class="s-hero s-hero--portfolio target-section">
 
-        <div class="row s-hero__content s-hero__content--portfolio">
-            <div class="column">
+            <div class="row s-hero__content s-hero__content--portfolio">
+                <div class="column portfolio-portrait">
+                    <img src="images/avatars/jiun-portrait.png?v=clean-edge" width="673" height="900" alt="Portrait of Jiun Seo">
+                </div>
+                <div class="column">
 
-                <div class="s-hero__content-about">
+                    <div class="s-hero__content-about">
 
-                    <p class="portfolio-role">AI Agent &amp; Backend Development</p>
-                    <h1>Jiun Seo</h1>
+                        <h1>Jiun Seo</h1>
+                        <p class="portfolio-role">AI Agent &amp; Backend Developer</p>
 
-                    <p class="portfolio-intro">
-                        I build tool-calling AI agents for operations and the backend systems they rely on.
-                    </p>
+                        <p class="portfolio-intro">
+                            I build tool-calling AI agents for operations and the backend systems they rely on.
+                        </p>
 
-                    <div class="portfolio-actions">
-                        <a class="portfolio-cta" href="#ai-projects">Explore AI projects <span aria-hidden="true">↓</span></a>
-                        <a class="portfolio-resume" href="./SeoJiun_resume.pdf" download>Download resume</a>
-                        <a href="https://github.com/s-jiun">GitHub</a>
-                        <a href="https://blog.naver.com/747miriyam">Blog</a>
-                    </div>
+                        <div class="portfolio-actions">
+                            <a class="portfolio-cta" href="#ai-projects">Explore AI projects <span aria-hidden="true">↓</span></a>
+                            <a class="portfolio-resume" href="./SeoJiun_resume.pdf" download>Download resume</a>
+                            <a href="https://github.com/s-jiun">GitHub</a>
+                            <a href="https://blog.naver.com/747miriyam">Blog</a>
+                        </div>
 
-                </div> <!-- end s-hero__content-about -->
+                    </div> <!-- end s-hero__content-about -->
 
+                </div>
+            </div> <!-- s-hero__content -->
+
+        </section> <!-- end s-hero -->
+
+        <section id="skills" class="portfolio-skills target-section" aria-labelledby="skills-title">
+            <div class="row">
+                <div class="column large-5 tab-12">
+                    <h2 id="skills-title">Skills &amp;<br> Proficiencies</h2>
+                </div>
+                <div class="column large-7 tab-12">
+                    <dl class="portfolio-skills__list">
+                        <div>
+                            <dt>AI &amp; Agent Development</dt>
+                            <dd>LangGraph, LangChain, Claude API, Model Context Protocol (MCP), OpenAI API,
+                                tool calling, retrieval-augmented generation (RAG), Qdrant</dd>
+                        </div>
+                        <div>
+                            <dt>Languages</dt>
+                            <dd>Java, Python, JavaScript</dd>
+                        </div>
+                        <div>
+                            <dt>Backend</dt>
+                            <dd>AWS (EC2, RDS, Lambda, S3, EKS, ElastiCache), GCP (Compute Engine, GKE),
+                                Nginx, Node.js, Django, Spring Boot, Docker, Jenkins, Kubernetes, Argo CD, FastAPI</dd>
+                        </div>
+                        <div>
+                            <dt>Databases</dt>
+                            <dd>MySQL, Redis, MongoDB, PostgreSQL</dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
-            <div class="column portfolio-portrait">
-                <img src="images/avatars/user-06.jpg" width="1077" height="1440" alt="Portrait of Jiun Seo">
-            </div>
-        </div> <!-- s-hero__content -->
-
-    </section> <!-- end s-hero -->
+        </section>
+    </div>
 
     <section id="ai-projects" class="s-ai-projects target-section" aria-labelledby="ai-projects-title">
         <div class="row">
             <div class="column large-12">
-                <h2 id="ai-projects-title">AI Projects</h2>
-
-                <article id="agent-chat" class="ai-project" aria-labelledby="agent-chat-title">
-                    <div>
-                        <h3 id="agent-chat-title">Agent Chat</h3>
-                        <p>
-                            An operations assistant that answers service questions using documentation,
-                            database records, logs, and Kubernetes state. I built it on LangChain’s agent-chat-ui.
-                        </p>
+                <div class="portfolio-section-heading">
+                    <h2 id="ai-projects-title">AI Projects</h2>
+                    <div class="portfolio-project-links">
+                        <a href="#logit">Logit ↓</a>
+                        <a href="#agent-chat">Agent Chat ↓</a>
                     </div>
-                    <figure class="ai-project__panel">
-                        <figcaption>How Agent Chat answers a question</figcaption>
-                        <ol class="agent-flow">
-                            <li><strong>Load service context</strong><span>Apply the selected agent’s instructions.</span></li>
-                            <li><strong>Call a tool</strong><span>Fetch the relevant records or service state.</span></li>
-                            <li><strong>Review the result</strong><span>Look up more evidence when needed, then answer.</span></li>
-                        </ol>
-                    </figure>
-                    <div class="ai-project__implementation">
-                        <dl class="ai-project__details">
-                            <dt>Tool orchestration</dt>
-                            <dd>Built a LangGraph loop with 26 tools, two MCP integrations, and service-specific instructions.</dd>
-                            <dt>Operational safeguards</dt>
-                            <dd>Enforced read-only DB sessions and capped tool output. Summarized long chats while preserving call and result pairs.</dd>
-                        </dl>
-                        <p class="ai-project__stack">Python · LangGraph · Claude API · MCP · Next.js</p>
-                    </div>
-                </article>
+                </div>
 
                 <article id="logit" class="ai-project" aria-labelledby="logit-title">
-                    <div>
+                    <figure class="ai-project__screenshot">
+                        <img src="images/portfolio/gallery/g-logit.jpg" width="2828" height="1662" loading="lazy"
+                             alt="Logit dashboard with experience categories and a list of application projects">
+                    </figure>
+                    <div class="ai-project__implementation">
                         <h3 id="logit-title">Logit</h3>
-                        <p class="ai-project__result">Embedding latency <strong>446 ms → 157 ms</strong></p>
+                        <p class="ai-project__result"><strong>446 ms → 157 ms</strong> Embedding latency</p>
                         <p>
                             A retrieval and matching backend that helps applicants find experiences
                             they can use to answer a job application prompt.
@@ -140,33 +150,220 @@
                             <dd>Moved external calls to async and ran the three matching embeddings concurrently.</dd>
                         </dl>
                         <p class="ai-project__stack">Python · FastAPI · OpenAI API · Qdrant</p>
-                        <a class="ai-project__link" href="https://github.com/s-jiun/Logit-BE">View Logit backend on GitHub <span aria-hidden="true">↗</span></a>
+                        <a class="portfolio-project-button ai-project__link" href="https://github.com/s-jiun/Logit-BE">View Logit backend on GitHub <span aria-hidden="true">↗</span></a>
                     </div>
-                    <div class="ai-project__visuals">
-                        <figure class="ai-project__screenshot">
-                            <img src="images/portfolio/logit-match-card.png" width="400" height="150" loading="lazy"
-                                 alt="Logit experience card showing a job posting match score of 54 and three skill tags">
-                            <figcaption>Logit’s job matching screen</figcaption>
-                        </figure>
-                        <figure class="ai-project__panel">
-                            <figcaption>Matching API embedding latency</figcaption>
-                            <dl class="latency-bars">
-                                <div>
-                                    <dt>Sequential</dt>
-                                    <dd>446 ms</dd>
-                                </div>
-                                <div>
-                                    <dt>Parallel</dt>
-                                    <dd>157 ms</dd>
-                                </div>
-                            </dl>
-                            <p>Median of five runs for three embeddings.</p>
-                        </figure>
+                    <figure class="ai-project__panel">
+                        <figcaption>Matching API embedding latency</figcaption>
+                        <dl class="latency-bars">
+                            <div>
+                                <dt>Sequential</dt>
+                                <dd>446 ms</dd>
+                            </div>
+                            <div>
+                                <dt>Parallel</dt>
+                                <dd>157 ms</dd>
+                            </div>
+                        </dl>
+                        <p>Median of five runs for three embeddings.</p>
+                    </figure>
+                </article>
+
+                <article id="agent-chat" class="ai-project" aria-labelledby="agent-chat-title">
+                    <figure class="ai-project__panel">
+                        <figcaption>How Agent Chat answers a question</figcaption>
+                        <ol class="agent-flow">
+                            <li><strong>Load service context</strong><span>Apply the selected agent’s instructions.</span></li>
+                            <li><strong>Call a tool</strong><span>Fetch the relevant records or service state.</span></li>
+                            <li><strong>Review the result</strong><span>Look up more evidence when needed, then answer.</span></li>
+                        </ol>
+                    </figure>
+                    <div class="ai-project__implementation">
+                        <h3 id="agent-chat-title">Agent Chat</h3>
+                        <p>
+                            An operations assistant that answers service questions using documentation,
+                            database records, logs, and Kubernetes state. I built it on LangChain’s agent-chat-ui.
+                        </p>
+                        <dl class="ai-project__details">
+                            <dt>Tool orchestration</dt>
+                            <dd>Built a LangGraph loop with 26 tools, two MCP integrations, and service-specific instructions.</dd>
+                            <dt>Operational safeguards</dt>
+                            <dd>Enforced read-only DB sessions and capped tool output. Summarized long chats while preserving call and result pairs.</dd>
+                        </dl>
+                        <p class="ai-project__stack">Python · LangGraph · Claude API · MCP · Next.js</p>
                     </div>
                 </article>
             </div>
         </div>
     </section>
+
+    <!-- portfolio
+    ================================================== -->
+    <section id="portfolio" class="s-portfolio s-portfolio--archive target-section">
+
+        <div class="row s-portfolio__header">
+            <div class="column large-12">
+                <h2>Other Projects</h2>
+            </div>
+        </div>
+
+        <div class="row archive-projects">
+            <article class="folio-item archive-project" aria-labelledby="ourplant-title">
+                <img src="images/portfolio/ourplant.jpg"
+                     srcset="images/portfolio/ourplant.jpg 1x, images/portfolio/ourplant@2x.jpg 2x"
+                     width="1592" height="935" alt="OurPlant community page with plant and interior posts" loading="lazy">
+                <div class="archive-project__content">
+                    <div>
+                        <h3 id="ourplant-title">OurPlant</h3>
+                        <p>A community for plant enthusiasts to share plant-care tips and interior ideas and look up information about plants.</p>
+                    </div>
+                    <a class="portfolio-project-button" href="#modal-01" aria-label="View OurPlant details">View details <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+
+            <article class="folio-item archive-project" aria-labelledby="openmap-title">
+                <img src="images/portfolio/openmap.jpg"
+                     srcset="images/portfolio/openmap.jpg 1x, images/portfolio/openmap@2x.jpg 2x"
+                     width="1277" height="667" alt="OpenMap search results and business status markers" loading="lazy">
+                <div class="archive-project__content">
+                    <div>
+                        <h3 id="openmap-title">OpenMap</h3>
+                        <p>A map for finding nearby businesses and hospitals, with markers that show whether each place is open, closed, or on a break.</p>
+                    </div>
+                    <a class="portfolio-project-button" href="#modal-02" aria-label="View OpenMap details">View details <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+
+            <article class="folio-item archive-project" aria-labelledby="senapul-title">
+                <img src="images/portfolio/senapul.jpg"
+                     srcset="images/portfolio/senapul.jpg 1x, images/portfolio/senapul@2x.jpg 2x"
+                     width="798" height="447" alt="Senapul plant details and journal screens" loading="lazy">
+                <div class="archive-project__content">
+                    <div>
+                        <h3 id="senapul-title">Senapul</h3>
+                        <p>An Android plant-care journal that tracks watering schedules and sends reminders for each plant.</p>
+                    </div>
+                    <a class="portfolio-project-button" href="#modal-03" aria-label="View Senapul details">View details <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Modal Templates Popup
+        =========================================================== -->
+        <div id="modal-01" hidden>
+            <div class="modal-popup">
+                <img src="images/portfolio/gallery/g-ourplant.jpg" alt="" />
+
+                <div class="modal-popup__desc">
+                    <h5>OurPlant</h5>
+                    <p class="resume-block__header-meta">Planterior information sharing web service that pursues an eco-friendly lifestyle.</p>
+                    <p>
+                        In the case of planterior, there is a large amount of information that is required.
+                        Because not only simple interior information but also information about plants must be considered.
+                        However, the existing interior information sharing service could not collect plant interior information separately and could not find them together.
+                    </p>
+                    <p>
+                        OurPlant is a community web service specialized at planterior and it actually deployed and operated for six months.
+                        It mainly features sharing interior information / searching plant information / Q&A bulletin board about gardening / like and follow.
+                    </p>
+                    <strong>My Role</strong>
+                    <li>Team Leader</li>
+                    <li>Plan Project and Designed Architecture</li>
+                    <li>Establish Project Development Tasks and Roadmap</li>
+                    <li>Build Wireframe</li>
+                    <li>Collect Plant Data Using Crawling</li>
+                    <li>Develop Automatic Search Completion and Image Lazyload using JQuery</li>
+                    <li>Develop KakaoTalk Sharing Feature using JavaScript</li>
+                    <li>Develop Automatic Logout</li>
+                    <li>Deploy the Application and Manage Server and Database (AWS EC2, RDS)</li>
+                    <li>Manage Domain connection</li>
+                    <li>Create and Manage Domain Mail (AWS SES)</li>
+                    <p></p>
+                    <strong>Main Development Issue</strong>
+                    <p>
+                        At the time of the first trial deployment, we received the domain from 'Freenom' for a free domain, but a problem occured in the process of purchasing and reconnecting the paid domain from Gabia.
+                        At first, I had a hard time because I didn't know why I couldn't connect the domain. I thought there was a problem with the NginX server file in the process of analyzing the server.
+                        As a result, we discovered that the problem was that the https certificates of the two domains have been collided in the process of disconnecting the existing domain and connecting the newly purchased domain.
+                        When we deleted the existing certificate and repositioned the new certificate correctly, the domain was connected successfully.
+                    </p>
+                </div>
+
+                <a href="https://github.com/s-jiun/gardener" class="modal-popup__details">Project link</a>
+            </div>
+        </div> <!-- end modal -->
+
+        <div id="modal-02" hidden>
+            <div class="modal-popup">
+                <img src="images/portfolio/gallery/g-openmap.jpg" alt="" />
+
+                <div class="modal-popup__desc">
+                    <h5>OpenMap</h5>
+                    <p class="resume-block__header-meta">Web service that shows the status of restaurants, cafes, and hospitals around users.</p>
+                    <p>
+                        OpenMap shows the companies near you, but also the marker colors are different for each company that is open, holiday, and closed.
+                        Other features include registering favorite companies and searching with filters.
+                    </p>
+                    <strong>My Role</strong>
+                    <li>Team Leader</li>
+                    <li>Plan Project and Designed Architecture</li>
+                    <li>Establish Project Development Tasks and Roadmap</li>
+                    <li>Build Wireframe</li>
+                    <li>Collect Company Data Near Sungshin Women’s University from Public Data Portal</li>
+                    <li>Connect Kakao Map API</li>
+                    <li>Develop Search Filter and View of Business Detail</li>
+                    <li>Develop MyPlace Registration Feature and Custom Markers by Business Hour</li>
+                    <p></p>
+                    <strong>Main Development Issue</strong>
+                    <p>
+                        "OpenMap" is a map service that displays the location of restaurants, rest restaurants, and hospitals near you differently depending on the current business status.
+                        DB queries had become quite complicated because markers were vary depending on the company's type and business status, rather than just displaying markers at the company's location.
+                        As each company has different business days, business hours, and breaks, so the queries had become complicated.
+                        In addition, each time a user changes the area of the map, the company displayed on the map changes, the amount of query has become significant. Also, the speed of service has become slow.
+                        For queries that returns the business status of a company, it became simplified by creating View tables and Raw queries in Sequelize migration files.
+                        In addition, we adjusted the unit of event occurrence to solve the server load caused by queries which had generated by users changing the map area.
+                        For example, in the past, if a user had generated an event by clicking the mouse, it could be modified to generate an event only when dragging the mouse.
+                        As a result, the query generation had reduced and the service speed had improved more than 50%.
+                    </p>
+                </div>
+
+                <a href="https://github.com/s-jiun/OpenMap" class="modal-popup__details">Project link</a>
+            </div>
+        </div> <!-- end modal -->
+
+        <div id="modal-03" hidden>
+            <div class="modal-popup">
+                <img src="images/portfolio/gallery/g-senapul.jpg" alt="" />
+
+                <div class="modal-popup__desc">
+                    <h5>Senapul</h5>
+                    <p class="resume-block__header-meta">Mobile app for managing gardening logs (9th conference of TAVE winning project)</p>
+                    <p>
+                        Senapul remembers the watering cycle for each plant and sends a notification to user when to water the plant.
+                        It also developed to help plant keepers with the ability to write and manage plant diaries and share them with other users.
+                    </p>
+                    <strong>My Role</strong>
+                    <li>Team Leader</li>
+                    <li>Plan Project and Design Architecture</li>
+                    <li>Establish Project Development Tasks and Roadmap</li>
+                    <li>Built Wireframe</li>
+                    <li>Write API Statement</li>
+                    <li>Develop Like/Unlike Feature and Membership Withdrawal Feature</li>
+                    <li>Develop Plant Diary Discovery Feed</li>
+                    <p></p>
+                    <strong>Main Development Issue</strong>
+                    <p>
+                        If you send a client request, the server sends you a response. At this time, the value returned by each function in the server is different, so the format of the response sent to the client is all different.
+                        But as I developed it, I felt the need of unify their format. In addition, since the response format and response code were not customized, http response of 200,400,500 were basically sent, so there was no way for us to know what the actual problem was.
+                        To solve this problem, we created an exception package and created an Enum class called ErrorCode and an ErrorResponse JAVA class.
+                        In the case of ErrorCode, it is a class that contains the response code that we customized, and we have assigned the response code that we had promised for various cases such as no token or invalid or incorrect input values.
+                        And in the case of Error Response, it is a class with a response format set, and all responses had transmitted in the class format.
+                    </p>
+                </div>
+
+                <a href="https://github.com/s-jiun/TAVE_9_server" class="modal-popup__details">Project link</a>
+            </div>
+        </div> <!-- end modal -->
+
+    </section> <!-- end s-portfolio -->
 
     <!-- about
     ================================================== -->
@@ -217,150 +414,62 @@
 
     <!-- resume
     ================================================== -->
-    <section id="resume" class="s-resume target-section">
-        <div class="row s-resume__section">
+    <section id="resume" class="s-resume target-section" aria-labelledby="resume-title">
+        <div class="resume-overview">
+            <div class="row">
+                <div class="column large-12">
+                    <h2 id="resume-title">Education &amp;<br> Experience</h2>
+
+                    <div class="resume-overview__entries">
+                        <article>
+                            <p class="resume-overview__date">March 2020 – February 2024</p>
+                            <h3>Sungshin Women's University</h3>
+                            <p>Computer Engineering<br>GPA 4.34 / 4.50</p>
+                        </article>
+                        <article>
+                            <p class="resume-overview__date">April 2024 – Present</p>
+                            <h3><a href="#resume-hyundai">Hyundai AutoEver</a></h3>
+                            <p>Global Contents Platform Developer</p>
+                        </article>
+                        <article>
+                            <p class="resume-overview__date">February – March 2024</p>
+                            <h3><a href="#resume-sparta">Team Sparta</a></h3>
+                            <p>QA Manager</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row s-resume__section resume-details">
             <div class="column large-3 tab-12">
-                <h3 class="section-header-allcaps">Education</h3>
+                <h3 class="resume-details__title">Experience</h3>
             </div>
             <div class="column large-9 tab-12">
-                <div class="resume-block">
-                    <div class="resume-block__header">
-                        <h4 class="h3">Sungshin Women's University</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Computer Engineering</span> 
-                            <span class="resume-block__header-date">
-                                March 2020 ~ February 2024
-                            </span>
-                        </p>
-                    </div>
-                    <p>
-                    GPA: 4.34/4.50
-                    </p>
-                </div> <!-- end resume-block -->
-            </div>
-        </div> <!-- s-resume__section -->
-
-        <div class="row s-resume__section">
-            <div class="column large-3 tab-12">
-                <h3 class="section-header-allcaps">Skills</h3>
-            </div>
-            <div class="column large-9 tab-12">
-                <div class="resume-block">
-                    <strong>AI &amp; Agent Development</strong>
-                    <p>
-                        LangGraph, LangChain, Claude API, Model Context Protocol (MCP), OpenAI API,
-                        tool calling, retrieval-augmented generation (RAG), Qdrant
-                    </p>
-                    <strong>Language</strong>
-                    <p>
-                        Java, Python, JavaScript
-                    </p>
-                    <strong>Backend</strong>
-                    <p>
-                        AWS(EC2, RDS, SES, Lambda, S3, Route53, EKS, ElastiCache), GCP(Compute Engine, GKE), NginX, Node.js, 
-                        Django, Springboot, Docker, Jenkins, Kubernetes, FastAPI
-                    </p>
-                    <strong>Database</strong>
-                    <p>
-                        MySQL, Redis, MongoDB, PostgreSQL
-                    </p>
-                </div> <!-- end resume-block -->
-
-            </div>
-        </div> <!-- s-resume__section -->
-
-        <div class="row s-resume__section">
-            <div class="column large-3 tab-12">
-                <h3 class="section-header-allcaps">Awards & Scholarship</h3>
-            </div>
-            <div class="column large-9 tab-12">
-                <div class="resume-block">
-                    <div class="resume-block__header">
-                        <h4 class="h3">Presidential Scientific Scholarship</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Engineering Part</span> 
-                            <span class="resume-block__header-date">
-                                December 2022 ~ Current
-                            </span>
-                        </p>
-                    </div>
-
-                </div> <!-- end resume-block -->
-                <div class="resume-block">
-                    <div class="resume-block__header">
-                        <h4 class="h3">23rd E-Daily Economic Universiade</h4>
-                        <p class="resume-block__header-meta">
-                            <span>KG Inicis CEO Award (2nd Prize)</span> 
-                            <span class="resume-block__header-date">
-                                November 2021
-                            </span>
-                        </p>
-                    </div>
-
-                </div> <!-- end resume-block -->
-                <div class="resume-block">
-                    <div class="resume-block__header">
-                        <h4 class="h3">TAVE 9th CONFERENCE</h4>
-                        <p class="resume-block__header-meta">
-                            <span>2nd Prize</span> 
-                            <span class="resume-block__header-date">
-                                July 2022
-                            </span>
-                        </p>
-                    </div>
-
-                </div> <!-- end resume-block -->
-                <div class="resume-block">
-                    <div class="resume-block__header">
-                        <h4 class="h3">Sungshin Women's University Scholarship</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Academic Scholarship</span> 
-                            <span class="resume-block__header-date">
-                                2021 Spring
-                            </span>
-                        </p>
-                    </div>
-                </div> <!-- end resume-block -->
-            </div>
-        </div> <!-- s-resume__section -->
-
-        <div class="row s-resume__section">
-            <div class="column large-3 tab-12">
-                <h3 class="section-header-allcaps">Experience</h3>
-            </div>
-            <div class="column large-9 tab-12">
-                <div class="resume-block">
+                <div class="resume-block" id="resume-hyundai">
 
                     <div class="resume-block__header">
-                        <h4 class="h3">Hyundai AutoEver</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Global Contents Platform Developer</span> 
-                            <span class="resume-block__header-date">
-                                April 2024 ~ Current
-                            </span>
-                        </p>
+                        <p class="resume-overview__date">April 2024 – Present</p>
+                        <h4>Hyundai AutoEver</h4>
+                        <p class="resume-details__subtitle">Global Contents Platform Developer</p>
                     </div>
 
                     <p>
-                        As a back-end developer, I'm currently working on server application development and 
+                        As a back-end developer, I'm currently working on server application development and
                         server infrastructure construction for global navigation services for India and Asia Pacific region at Hyundai AutoEver.
                     </p>
 
                 </div> <!-- end resume-block -->
-                <div class="resume-block">
+                <div class="resume-block" id="resume-sparta">
 
                     <div class="resume-block__header">
-                        <h4 class="h3">Team Sparta</h4>
-                        <p class="resume-block__header-meta">
-                            <span>QA Manager</span> 
-                            <span class="resume-block__header-date">
-                                February 2024 ~ March 2024
-                            </span>
-                        </p>
+                        <p class="resume-overview__date">February – March 2024</p>
+                        <h4>Team Sparta</h4>
+                        <p class="resume-details__subtitle">QA Manager</p>
                     </div>
 
                     <p>
-                        I worked as a QA Manager at Team Sparta and worked with the development team 
+                        I worked as a QA Manager at Team Sparta and worked with the development team
                         to create detailed test cases and service testing.
                         I created a development inspection process to improve service quality.
                     </p>
@@ -369,19 +478,15 @@
                 <div class="resume-block">
 
                     <div class="resume-block__header">
-                        <h4 class="h3">Sungshin Women's University</h4>
-                        <p class="resume-block__header-meta">
-                            <span>CI/CD Pipeline Automation Project Team Member</span> 
-                            <span class="resume-block__header-date">
-                                September 2022 ~ December 2022
-                            </span>
-                        </p>
+                        <p class="resume-overview__date">September 2022 – December 2022</p>
+                        <h4>Sungshin Women's University</h4>
+                        <p class="resume-details__subtitle">CI/CD Pipeline Automation Project Team Member</p>
                     </div>
 
                     <p>
-                        This project was conducted while I was taking the "Open-Source Software" 
-                        course in the fall semester of 2022 at Sungshin Women's University, 
-                        and is not a project focused on web services, but on building CI/CD pipelines. 
+                        This project was conducted while I was taking the "Open-Source Software"
+                        course in the fall semester of 2022 at Sungshin Women's University,
+                        and is not a project focused on web services, but on building CI/CD pipelines.
                         The web service functions as a simple chatting service that has developed by using Node.Js and Socket.io.
                         The server has utilized GCP and the pipeline has developed by using Docker, Jenkins, and Kubernetes.
                     </p>
@@ -390,19 +495,15 @@
                 <div class="resume-block">
 
                     <div class="resume-block__header">
-                        <h4 class="h3">TAVE 9th</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Spring Boot Study Club Member</span> 
-                            <span class="resume-block__header-date">
-                                March 2022 ~ July 2022
-                            </span>
-                        </p>
+                        <p class="resume-overview__date">March 2022 – July 2022</p>
+                        <h4>TAVE 9th</h4>
+                        <p class="resume-details__subtitle">Spring Boot Study Club Member</p>
                     </div>
 
                     <p>
-                        I learned the overall contents about SpringBoot while studying as the 9th TAVE. 
-                        In the first half of the activity, I participated in a study club about SpringBoot, 
-                        and in the second half, I developed Senapul, an Android app based on what I have learned. 
+                        I learned the overall contents about SpringBoot while studying as the 9th TAVE.
+                        In the first half of the activity, I participated in a study club about SpringBoot,
+                        and in the second half, I developed Senapul, an Android app based on what I have learned.
                         You can check what I studied during TAVE on
                         <a href="https://blog.naver.com/PostList.naver?blogId=747miriyam&from=postList&categoryNo=13">my blog</a>.
                     </p>
@@ -411,20 +512,16 @@
                 <div class="resume-block">
 
                     <div class="resume-block__header">
-                        <h4 class="h3">NVIDIA Deep Learning Institute</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Certificate 'Basis of Deep Learning' Course</span> 
-                            <span class="resume-block__header-date">
-                                April 2022
-                            </span>
-                        </p>
+                        <p class="resume-overview__date">April 2022</p>
+                        <h4>NVIDIA Deep Learning Institute</h4>
+                        <p class="resume-details__subtitle">Certificate 'Basis of Deep Learning' Course</p>
                     </div>
 
                     <p>
-                        I completed the "Basis of Deep Learning" course of the 
+                        I completed the "Basis of Deep Learning" course of the
                         NVIDIA Deep Learning Institute during the 9th TAVE.
-                        After taking the lecture and learning the overall contents of deep learning, 
-                        I learned about training methods, CNN models, and data augmentation of neural networks. 
+                        After taking the lecture and learning the overall contents of deep learning,
+                        I learned about training methods, CNN models, and data augmentation of neural networks.
                         And we finally completed the course after passing a test that training a model to demonstrate high accuracy.
                     </p>
 
@@ -432,20 +529,16 @@
                 <div class="resume-block">
 
                     <div class="resume-block__header">
-                        <h4 class="h3">Pirogramming 16th</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Club Management Team Member</span> 
-                            <span class="resume-block__header-date">
-                                September 2021 ~ January 2022
-                            </span>
-                        </p>
+                        <p class="resume-overview__date">September 2021 – January 2022</p>
+                        <h4>Pirogramming 16th</h4>
+                        <p class="resume-details__subtitle">Club Management Team Member</p>
                     </div>
 
                     <p>
-                        After completing the Pirogramming 15th, I worked as Education Supporting Team at Pirogramming 16th. 
-                        My job was to participate in the establishment of the 16th curriculum and create programming tasks, 
+                        After completing the Pirogramming 15th, I worked as Education Supporting Team at Pirogramming 16th.
+                        My job was to participate in the establishment of the 16th curriculum and create programming tasks,
                         and to feedback the Python coding test. Also, I taught how to utilize Slack and Jira as project collaboration tools.
-                        When I was working on the management team, the task I created was "Design Facebook ERD based on MySQL." 
+                        When I was working on the management team, the task I created was "Design Facebook ERD based on MySQL."
                         Because there are so many features on Facebook in reality, we organized the task to design <a href="https://www.erdcloud.com/d/SNv5MuHKDwFFsGowc">ERD</a> with only basic features.
                     </p>
 
@@ -453,32 +546,28 @@
                 <div class="resume-block">
 
                     <div class="resume-block__header">
-                        <h4 class="h3">Pirogramming 15th</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Web Application Development Project Manager</span> 
-                            <span class="resume-block__header-date">
-                                June 2021 ~ August 2021
-                            </span>
-                        </p>
+                        <p class="resume-overview__date">June 2021 – August 2021</p>
+                        <h4>Pirogramming 15th</h4>
+                        <p class="resume-details__subtitle">Web Application Development Project Manager</p>
                     </div>
 
                     <p>
-                        I have learned the overall contents of web development at Pirogramming, the web development association club. 
+                        I have learned the overall contents of web development at Pirogramming, the web development association club.
                         There are two toy projects that have been done through the club activity.
                     </p>
                     <strong>Mini Game Project (with Python, Crawling)</strong>
                     <p>
-                        It consists of four mini games, and I developed a game that guesses the singer's name 
-                        by looking at the title of the song. With BeautifulSoup, the program randomly presented the title of the song 
-                        and singer's name on the online music chart. We also imported the SequenceMatcher function 
+                        It consists of four mini games, and I developed a game that guesses the singer's name
+                        by looking at the title of the song. With BeautifulSoup, the program randomly presented the title of the song
+                        and singer's name on the online music chart. We also imported the SequenceMatcher function
                         so that if the answer is more than 30% similar to the answer you guessed, it will be recognized as correct.
                     </p>
                     <strong>Card Game project (with Django)</strong>
                     <p>
-                        You can sign up for the game through Naver Login, Google Login, or General Login, and if you log in, you can bet on other users. 
-                        Five cards from random numbers between 1 and 10 are shown and one of them will be selected. If the opponent chooses a card according to the game, 
-                        the result of the game can be checked. The person with the larger number of cards selected may win, or the person with the smaller number may win, 
-                        which is unknown because the program determines at random. The winner gets as many points as the number of his cards, 
+                        You can sign up for the game through Naver Login, Google Login, or General Login, and if you log in, you can bet on other users.
+                        Five cards from random numbers between 1 and 10 are shown and one of them will be selected. If the opponent chooses a card according to the game,
+                        the result of the game can be checked. The person with the larger number of cards selected may win, or the person with the smaller number may win,
+                        which is unknown because the program determines at random. The winner gets as many points as the number of his cards,
                         and the opponent loses as many points as the number of his cards.
                     </p>
 
@@ -486,241 +575,61 @@
                 <div class="resume-block">
 
                     <div class="resume-block__header">
-                        <h4 class="h3">Coding World News</h4>
-                        <p class="resume-block__header-meta">
-                            <span>Technology News Editor</span> 
-                            <span class="resume-block__header-date">
-                                December 2020 ~ February 2021
-                            </span>
-                        </p>
+                        <p class="resume-overview__date">December 2020 – February 2021</p>
+                        <h4>Coding World News</h4>
+                        <p class="resume-details__subtitle">Technology News Editor</p>
                     </div>
 
                     <p>
-                        I worked as an editor of CODING WORLD NEWS for 3 months and wrote articles introducing new technologies and trends in IT and technology. 
-                        Before I started studying development, it was an activity that I started to broaden my insight into the IT field, and as a result, 
+                        I worked as an editor of CODING WORLD NEWS for 3 months and wrote articles introducing new technologies and trends in IT and technology.
+                        Before I started studying development, it was an activity that I started to broaden my insight into the IT field, and as a result,
                         I think I achieved my desired purpose.
                     </p>
-                    <p>
-                        Here is the list of articles that I have written.
-                    </p>
-                    <li>
-                        <p>
-                            The Era of Remote Charging Beyond Wireless Charging, Xiaomi's 'Mi Air Charge'
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            SK Telecom's Challenge to Next-Generation of Mobility Business
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            Which New Technology is Going to be the Leader of the Future Industry? - Unique Items in CES 2021
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            Diamond Battery, an Endless Battery Without Charging
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            Coupang's Unstoppable Entry Into the OTT Market
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            R, a Powerful Language Which is Emerging in Statistical Programming
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            Prospects of the Holographic Display Market in 5G Era
-                        </p>
-                    </li>
-                    <p>
+                </div> <!-- end resume-block -->
+            </div>
+        </div> <!-- s-resume__section -->
 
-                    </p>
-                    <p>
-                        The article about holographic displays has become the base of "Dosent Robot with Holographic Display Technology”, 
-                        my presentation at the 22nd E-Daily Economic Universiade. And I was able to enter to the final with that presentation.
-                    </p>
+        <div class="row s-resume__section resume-details" id="resume-awards">
+            <div class="column large-3 tab-12">
+                <h3 class="resume-details__title">Awards &amp; Scholarship</h3>
+            </div>
+            <div class="column large-9 tab-12">
+                <div class="resume-block">
+                    <div class="resume-block__header">
+                        <p class="resume-overview__date">December 2022 – Present</p>
+                        <h4>Presidential Scientific Scholarship</h4>
+                        <p class="resume-details__subtitle">Engineering Part</p>
+                    </div>
 
+                </div> <!-- end resume-block -->
+                <div class="resume-block">
+                    <div class="resume-block__header">
+                        <p class="resume-overview__date">November 2021</p>
+                        <h4>23rd E-Daily Economic Universiade</h4>
+                        <p class="resume-details__subtitle">KG Inicis CEO Award (2nd Prize)</p>
+                    </div>
+
+                </div> <!-- end resume-block -->
+                <div class="resume-block">
+                    <div class="resume-block__header">
+                        <p class="resume-overview__date">July 2022</p>
+                        <h4>TAVE 9th CONFERENCE</h4>
+                        <p class="resume-details__subtitle">2nd Prize</p>
+                    </div>
+
+                </div> <!-- end resume-block -->
+                <div class="resume-block">
+                    <div class="resume-block__header">
+                        <p class="resume-overview__date">2021 Spring</p>
+                        <h4>Sungshin Women's University Scholarship</h4>
+                        <p class="resume-details__subtitle">Academic Scholarship</p>
+                    </div>
                 </div> <!-- end resume-block -->
             </div>
         </div> <!-- s-resume__section -->
 
     </section> <!-- end s-resume -->
 
-
-    <!-- portfolio
-    ================================================== -->
-    <section id="portfolio" class="s-portfolio s-portfolio--archive target-section">
-
-        <div class="row s-portfolio__header">
-            <div class="column large-12">
-                <h2>Other Projects</h2>
-            </div>
-        </div>
-
-        <div class="row block-large-1-3 block-tab-1-2 block-500-stack folio-list">
-
-            <div class="column folio-item">
-                <a href="#modal-01" class="folio-item__thumb">
-                    <img src="images/portfolio/ourplant.jpg" 
-                         srcset="images/portfolio/ourplant.jpg 1x, 
-                                 images/portfolio/ourplant@2x.jpg 2x" alt="" loading="lazy">
-                    <span class="folio-item__label">
-                        OurPlant
-                        <small>Plant care community</small>
-                    </span>
-                </a>
-            </div> <!-- end folio-item -->
-
-            <div class="column folio-item">
-                <a href="#modal-02" class="folio-item__thumb">
-                    <img src="images/portfolio/openmap.jpg" 
-                         srcset="images/portfolio/openmap.jpg 1x, 
-                                 images/portfolio/openmap@2x.jpg 2x" alt="" loading="lazy">
-                    <span class="folio-item__label">
-                        OpenMap
-                        <small>Local business finder</small>
-                    </span>
-                </a>
-            </div> <!-- end folio-item -->
-
-            <div class="column folio-item">
-                <a href="#modal-03" class="folio-item__thumb">
-                    <img src="images/portfolio/senapul.jpg" 
-                         srcset="images/portfolio/senapul.jpg 1x, 
-                                 images/portfolio/senapul@2x.jpg 2x" alt="" loading="lazy">
-                    <span class="folio-item__label">
-                        Senapul
-                        <small>Plant care journal</small>
-                    </span>
-                </a>
-            </div> <!-- end folio-item -->
-
-        </div> <!-- end folio-list -->
-
-
-        <!-- Modal Templates Popup
-        =========================================================== -->
-        <div id="modal-01" hidden>
-            <div class="modal-popup">
-                <img src="images/portfolio/gallery/g-ourplant.jpg" alt="" />
-    
-                <div class="modal-popup__desc">
-                    <h5>OurPlant</h5>
-                    <p class="resume-block__header-meta">Planterior information sharing web service that pursues an eco-friendly lifestyle.</p>
-                    <p>
-                        In the case of planterior, there is a large amount of information that is required. 
-                        Because not only simple interior information but also information about plants must be considered. 
-                        However, the existing interior information sharing service could not collect plant interior information separately and could not find them together.
-                    </p>
-                    <p>
-                        OurPlant is a community web service specialized at planterior and it actually deployed and operated for six months.
-                        It mainly features sharing interior information / searching plant information / Q&A bulletin board about gardening / like and follow.
-                    </p>
-                    <strong>My Role</strong>
-                    <li>Team Leader</li>
-                    <li>Plan Project and Designed Architecture</li>
-                    <li>Establish Project Development Tasks and Roadmap</li>
-                    <li>Build Wireframe</li>
-                    <li>Collect Plant Data Using Crawling</li>
-                    <li>Develop Automatic Search Completion and Image Lazyload using JQuery</li>
-                    <li>Develop KakaoTalk Sharing Feature using JavaScript</li>
-                    <li>Develop Automatic Logout</li>
-                    <li>Deploy the Application and Manage Server and Database (AWS EC2, RDS)</li>
-                    <li>Manage Domain connection</li>
-                    <li>Create and Manage Domain Mail (AWS SES)</li>
-                    <p></p>
-                    <strong>Main Development Issue</strong>
-                    <p>
-                        At the time of the first trial deployment, we received the domain from 'Freenom' for a free domain, but a problem occured in the process of purchasing and reconnecting the paid domain from Gabia.
-                        At first, I had a hard time because I didn't know why I couldn't connect the domain. I thought there was a problem with the NginX server file in the process of analyzing the server. 
-                        As a result, we discovered that the problem was that the https certificates of the two domains have been collided in the process of disconnecting the existing domain and connecting the newly purchased domain. 
-                        When we deleted the existing certificate and repositioned the new certificate correctly, the domain was connected successfully.
-                    </p>
-                </div>
-    
-                <a href="https://github.com/s-jiun/gardener" class="modal-popup__details">Project link</a>
-            </div>
-        </div> <!-- end modal -->
-
-        <div id="modal-02" hidden>
-            <div class="modal-popup">
-                <img src="images/portfolio/gallery/g-openmap.jpg" alt="" />
-    
-                <div class="modal-popup__desc">
-                    <h5>OpenMap</h5>
-                    <p class="resume-block__header-meta">Web service that shows the status of restaurants, cafes, and hospitals around users.</p>
-                    <p>
-                        OpenMap shows the companies near you, but also the marker colors are different for each company that is open, holiday, and closed. 
-                        Other features include registering favorite companies and searching with filters.
-                    </p>
-                    <strong>My Role</strong>
-                    <li>Team Leader</li>
-                    <li>Plan Project and Designed Architecture</li>
-                    <li>Establish Project Development Tasks and Roadmap</li>
-                    <li>Build Wireframe</li>
-                    <li>Collect Company Data Near Sungshin Women’s University from Public Data Portal</li>
-                    <li>Connect Kakao Map API</li>
-                    <li>Develop Search Filter and View of Business Detail</li>
-                    <li>Develop MyPlace Registration Feature and Custom Markers by Business Hour</li>
-                    <p></p>
-                    <strong>Main Development Issue</strong>
-                    <p>
-                        "OpenMap" is a map service that displays the location of restaurants, rest restaurants, and hospitals near you differently depending on the current business status. 
-                        DB queries had become quite complicated because markers were vary depending on the company's type and business status, rather than just displaying markers at the company's location. 
-                        As each company has different business days, business hours, and breaks, so the queries had become complicated. 
-                        In addition, each time a user changes the area of the map, the company displayed on the map changes, the amount of query has become significant. Also, the speed of service has become slow.
-                        For queries that returns the business status of a company, it became simplified by creating View tables and Raw queries in Sequelize migration files.
-                        In addition, we adjusted the unit of event occurrence to solve the server load caused by queries which had generated by users changing the map area. 
-                        For example, in the past, if a user had generated an event by clicking the mouse, it could be modified to generate an event only when dragging the mouse. 
-                        As a result, the query generation had reduced and the service speed had improved more than 50%.
-                    </p>
-                </div>
-    
-                <a href="https://github.com/s-jiun/OpenMap" class="modal-popup__details">Project link</a>
-            </div>
-        </div> <!-- end modal -->
-
-        <div id="modal-03" hidden>
-            <div class="modal-popup">
-                <img src="images/portfolio/gallery/g-senapul.jpg" alt="" />
-    
-                <div class="modal-popup__desc">
-                    <h5>Senapul</h5>
-                    <p class="resume-block__header-meta">Mobile app for managing gardening logs (9th conference of TAVE winning project)</p>
-                    <p>
-                        Senapul remembers the watering cycle for each plant and sends a notification to user when to water the plant. 
-                        It also developed to help plant keepers with the ability to write and manage plant diaries and share them with other users.
-                    </p>
-                    <strong>My Role</strong>
-                    <li>Team Leader</li>
-                    <li>Plan Project and Design Architecture</li>
-                    <li>Establish Project Development Tasks and Roadmap</li>
-                    <li>Built Wireframe</li>
-                    <li>Write API Statement</li>
-                    <li>Develop Like/Unlike Feature and Membership Withdrawal Feature</li>
-                    <li>Develop Plant Diary Discovery Feed</li>
-                    <p></p>
-                    <strong>Main Development Issue</strong>
-                    <p>
-                        If you send a client request, the server sends you a response. At this time, the value returned by each function in the server is different, so the format of the response sent to the client is all different. 
-                        But as I developed it, I felt the need of unify their format. In addition, since the response format and response code were not customized, http response of 200,400,500 were basically sent, so there was no way for us to know what the actual problem was.
-                        To solve this problem, we created an exception package and created an Enum class called ErrorCode and an ErrorResponse JAVA class. 
-                        In the case of ErrorCode, it is a class that contains the response code that we customized, and we have assigned the response code that we had promised for various cases such as no token or invalid or incorrect input values. 
-                        And in the case of Error Response, it is a class with a response format set, and all responses had transmitted in the class format.
-                    </p>
-                </div>
-    
-                <a href="https://github.com/s-jiun/TAVE_9_server" class="modal-popup__details">Project link</a>
-            </div>
-        </div> <!-- end modal -->
-
-    </section> <!-- end s-portfolio -->
     </main>
 
     <!-- footer
@@ -728,6 +637,7 @@
     <footer class="s-footer">
         <div class="row">
             <div class="column large-12 ss-copyright">
+                <a class="portfolio-back-top" href="#top">Back to top ↑</a>
                 <span>Ceevee template by <a href="https://www.styleshout.com/">StyleShout</a></span>
             </div>
         </div>
@@ -737,7 +647,7 @@
     <!-- Java Script
     ================================================== -->
     <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=portfolio"></script>
 
 </body>
 
