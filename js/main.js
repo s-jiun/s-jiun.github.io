@@ -42,7 +42,7 @@
     * -------------------------------------------------- */
     const ssParallax = function() { 
 
-        const rellax = new Rellax('.rellax');
+        if (document.querySelector('.rellax')) new Rellax('.rellax');
 
     }; // end ssParallax
 
@@ -55,7 +55,7 @@
         const hero = document.querySelector('#hero');
         let triggerHeight;
 
-        if (!(hdr && hero)) return;
+        if (!(hdr && hero) || hdr.classList.contains('s-header--portfolio')) return;
 
         setTimeout(function(){
             triggerHeight = hero.offsetHeight - 170;
@@ -99,30 +99,42 @@
 
         if (!(toggleButton && headerNavWrap)) return;
 
-        toggleButton.addEventListener('click', function(event){
+        const mobile = window.matchMedia('(max-width: 800px)');
+
+        const setMenuOpen = function (open) {
+            toggleButton.classList.toggle('is-clicked', open);
+            siteBody.classList.toggle('menu-is-open', open);
+            toggleButton.setAttribute('aria-expanded', String(open));
+        };
+
+        toggleButton.addEventListener('click', function (event) {
             event.preventDefault();
-            toggleButton.classList.toggle('is-clicked');
-            siteBody.classList.toggle('menu-is-open');
+            setMenuOpen(!siteBody.classList.contains('menu-is-open'));
         });
 
-        headerNavWrap.querySelectorAll('.s-header__nav a').forEach(function(link) {
-            link.addEventListener("click", function(evt) {
+        headerNavWrap.querySelectorAll('.s-header__nav a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (!mobile.matches) return;
+                setMenuOpen(false);
 
-                // at 800px and below
-                if (window.matchMedia('(max-width: 800px)').matches) {
-                    toggleButton.classList.toggle('is-clicked');
-                    siteBody.classList.toggle('menu-is-open');
+                if (toggleButton.tagName === 'BUTTON') {
+                    const destination = document.getElementById(link.hash.slice(1));
+                    if (destination) {
+                        destination.tabIndex = -1;
+                        destination.focus({ preventScroll: true });
+                    }
                 }
             });
         });
 
-        window.addEventListener('resize', function() {
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape' || !siteBody.classList.contains('menu-is-open')) return;
+            setMenuOpen(false);
+            toggleButton.focus();
+        });
 
-            // above 800px
-            if (window.matchMedia('(min-width: 801px)').matches) {
-                if (siteBody.classList.contains('menu-is-open')) siteBody.classList.remove('menu-is-open');
-                if (toggleButton.classList.contains("is-clicked")) toggleButton.classList.remove("is-clicked");
-            }
+        mobile.addEventListener('change', function (event) {
+            if (!event.matches) setMenuOpen(false);
         });
 
     }; // end ssMobileMenu
@@ -261,6 +273,7 @@
         const triggers = document.querySelectorAll(".smoothscroll");
 
         triggers.forEach(function(trigger) {
+            if (trigger.closest('.s-header--portfolio')) return;
             trigger.addEventListener("click", function() {
                 const target = trigger.getAttribute("href");
 

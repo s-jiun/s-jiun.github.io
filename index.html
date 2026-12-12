@@ -27,7 +27,7 @@
 
 </head>
 
-<body id="top" class="ss-preload">
+<body id="top" class="ss-preload portfolio-page">
 
 
     <!-- preloader
@@ -40,8 +40,12 @@
     <!-- header
     ================================================== -->
     <header class="s-header s-header--portfolio">
+        <button class="s-header__menu-toggle" type="button" aria-label="Menu"
+                aria-expanded="false" aria-controls="portfolio-navigation">
+            <span class="s-header__menu-icon" aria-hidden="true"></span>
+        </button>
         <div class="row s-header__nav-wrap">
-            <nav class="s-header__nav" aria-label="Main navigation">
+            <nav id="portfolio-navigation" class="s-header__nav" aria-label="Main navigation">
                 <ul>
                     <li class="current"><a class="smoothscroll" href="#hero">Home</a></li>
                     <li><a class="smoothscroll" href="#ai-projects">AI Projects</a></li>
@@ -51,10 +55,7 @@
                 </ul>
             </nav>
         </div> <!-- end row -->
-        
-        <a class="s-header__menu-toggle" href="#0" title="Menu">
-            <span class="s-header__menu-icon"></span>
-        </a>
+
     </header> <!-- end s-header -->
 
 
@@ -62,8 +63,6 @@
     <!-- hero
     ================================================== -->
     <section id="hero" class="s-hero s-hero--portfolio target-section">
-
-        <div class="s-hero__bg rellax" data-rellax-speed="-7"></div>
 
         <div class="row s-hero__content s-hero__content--portfolio">
             <div class="column">
@@ -79,12 +78,16 @@
 
                     <div class="portfolio-actions">
                         <a class="portfolio-cta" href="#ai-projects">Explore AI projects <span aria-hidden="true">↓</span></a>
+                        <a class="portfolio-resume" href="./SeoJiun_resume.pdf" download>Download resume</a>
                         <a href="https://github.com/s-jiun">GitHub</a>
                         <a href="https://blog.naver.com/747miriyam">Blog</a>
                     </div>
 
                 </div> <!-- end s-hero__content-about -->
 
+            </div>
+            <div class="column portfolio-portrait">
+                <img src="images/avatars/user-06.jpg" width="1077" height="1440" alt="Portrait of Jiun Seo">
             </div>
         </div> <!-- s-hero__content -->
 
@@ -102,13 +105,6 @@
                             An operations assistant that answers service questions using documentation,
                             database records, logs, and Kubernetes state. I built it on LangChain’s agent-chat-ui.
                         </p>
-                        <dl class="ai-project__details">
-                            <dt>Tool orchestration</dt>
-                            <dd>Built a LangGraph loop with 26 tools, two MCP integrations, and service-specific instructions.</dd>
-                            <dt>Operational safeguards</dt>
-                            <dd>Enforced read-only DB sessions and capped tool output. Summarized long chats while preserving call and result pairs.</dd>
-                        </dl>
-                        <p class="ai-project__stack">Python · LangGraph · Claude API · MCP · Next.js</p>
                     </div>
                     <figure class="ai-project__panel">
                         <figcaption>How Agent Chat answers a question</figcaption>
@@ -118,11 +114,21 @@
                             <li><strong>Review the result</strong><span>Look up more evidence when needed, then answer.</span></li>
                         </ol>
                     </figure>
+                    <div class="ai-project__implementation">
+                        <dl class="ai-project__details">
+                            <dt>Tool orchestration</dt>
+                            <dd>Built a LangGraph loop with 26 tools, two MCP integrations, and service-specific instructions.</dd>
+                            <dt>Operational safeguards</dt>
+                            <dd>Enforced read-only DB sessions and capped tool output. Summarized long chats while preserving call and result pairs.</dd>
+                        </dl>
+                        <p class="ai-project__stack">Python · LangGraph · Claude API · MCP · Next.js</p>
+                    </div>
                 </article>
 
                 <article id="logit" class="ai-project" aria-labelledby="logit-title">
                     <div>
                         <h3 id="logit-title">Logit</h3>
+                        <p class="ai-project__result">Embedding latency <strong>446 ms → 157 ms</strong></p>
                         <p>
                             A retrieval and matching backend that helps applicants find experiences
                             they can use to answer a job application prompt.
@@ -144,7 +150,6 @@
                         </figure>
                         <figure class="ai-project__panel">
                             <figcaption>Matching API embedding latency</figcaption>
-                            <p class="ai-project__metric">64.8% lower</p>
                             <dl class="latency-bars">
                                 <div>
                                     <dt>Sequential</dt>
@@ -168,11 +173,8 @@
     <section id="about" class="s-about s-about--portfolio target-section">
 
         <div class="row">
-            <div class="column large-3 tab-12">
-                <img class="s-about__pic" src="images/avatars/user-06.jpg" alt="">
-            </div>
-            <div class="column large-9 tab-12 s-about__content">
-                <h3>About Me</h3>
+            <div class="column large-12 s-about__content">
+                <h2>About Me</h2>
                 <p>
                     I develop and operate Java and Spring Boot services for Hyundai AutoEver’s
                     global navigation content platform. I operated the India content server at
@@ -568,7 +570,10 @@
                     <img src="images/portfolio/ourplant.jpg" 
                          srcset="images/portfolio/ourplant.jpg 1x, 
                                  images/portfolio/ourplant@2x.jpg 2x" alt="" loading="lazy">
-                    <span>OurPlant</span>
+                    <span class="folio-item__label">
+                        OurPlant
+                        <small>Plant care community</small>
+                    </span>
                 </a>
             </div> <!-- end folio-item -->
 
@@ -577,7 +582,10 @@
                     <img src="images/portfolio/openmap.jpg" 
                          srcset="images/portfolio/openmap.jpg 1x, 
                                  images/portfolio/openmap@2x.jpg 2x" alt="" loading="lazy">
-                    <span>OpenMap</span>
+                    <span class="folio-item__label">
+                        OpenMap
+                        <small>Local business finder</small>
+                    </span>
                 </a>
             </div> <!-- end folio-item -->
 
@@ -586,7 +594,10 @@
                     <img src="images/portfolio/senapul.jpg" 
                          srcset="images/portfolio/senapul.jpg 1x, 
                                  images/portfolio/senapul@2x.jpg 2x" alt="" loading="lazy">
-                    <span>Senapul</span>
+                    <span class="folio-item__label">
+                        Senapul
+                        <small>Plant care journal</small>
+                    </span>
                 </a>
             </div> <!-- end folio-item -->
 
